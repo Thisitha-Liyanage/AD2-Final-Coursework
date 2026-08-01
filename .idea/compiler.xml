@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="user_service" />
+        <module name="parkingSpace_service" />
+        <module name="payment_service" />
+        <module name="Spring_Initializer" />
+        <module name="Eureka_server" />
+        <module name="vehicle_service" />
+        <module name="api_gateway" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Eureka_server" options="-parameters" />
+      <module name="Spring_Initializer" options="-parameters" />
+      <module name="api_gateway" options="-parameters" />
+      <module name="parkingSpace_service" options="-parameters" />
+      <module name="payment_service" options="-parameters" />
+      <module name="user_service" options="-parameters" />
+      <module name="vehicle_service" options="-parameters" />
+    </option>
+  </component>
+</project>
