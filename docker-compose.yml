@@ -1,0 +1,82 @@
+services:
+
+  config-server:
+    build: ./Spring_Initializer
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    networks:
+      - parking-network
+
+  eureka-server:
+    build: ./Eureka_server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-server
+    networks:
+      - parking-network
+
+  user-service:
+    build: ./user_service
+    container_name: user-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - config-server
+      - eureka-server
+    networks:
+      - parking-network
+
+  parking-space-service:
+    build: ./parkingSpace_service
+    container_name: parking-space-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - config-server
+      - eureka-server
+    networks:
+      - parking-network
+
+  vehicle-service:
+    build: ./vehicle_service
+    container_name: vehicle-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      - config-server
+      - eureka-server
+    networks:
+      - parking-network
+
+  payment-service:
+    build: ./payment_service
+    container_name: payment-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      - config-server
+      - eureka-server
+    networks:
+      - parking-network
+
+  api-gateway:
+    build: ./api_gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - config-server
+      - eureka-server
+      - user-service
+      - parking-space-service
+      - vehicle-service
+      - payment-service
+    networks:
+      - parking-network
+
+networks:
+  parking-network:
+    driver: bridge
