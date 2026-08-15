@@ -214,4 +214,4 @@ The **Payment Service** handles parking payment-related operations.
 
 ## 📄 API Response
 
-[View JSON Response](./docs/api-response.json)
+[View JSON Response](./docs/AD2.postman_collection.json)
