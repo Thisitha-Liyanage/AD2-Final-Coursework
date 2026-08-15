@@ -1,5 +1,6 @@
-services:
+version: '3.8'
 
+services:
   config-server:
     build: ./Spring_Initializer
     container_name: config-server
@@ -7,6 +8,12 @@ services:
       - "8888:8888"
     networks:
       - parking-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8888/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   eureka-server:
     build: ./Eureka_server
@@ -14,9 +21,16 @@ services:
     ports:
       - "8761:8761"
     depends_on:
-      - config-server
+      config-server:
+        condition: service_healthy
     networks:
       - parking-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8761/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   user-service:
     build: ./user_service
@@ -24,8 +38,10 @@ services:
     ports:
       - "8081:8081"
     depends_on:
-      - config-server
-      - eureka-server
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
     networks:
       - parking-network
 
@@ -35,8 +51,10 @@ services:
     ports:
       - "8083:8083"
     depends_on:
-      - config-server
-      - eureka-server
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
     networks:
       - parking-network
 
@@ -46,8 +64,10 @@ services:
     ports:
       - "8084:8084"
     depends_on:
-      - config-server
-      - eureka-server
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
     networks:
       - parking-network
 
@@ -57,8 +77,10 @@ services:
     ports:
       - "8085:8085"
     depends_on:
-      - config-server
-      - eureka-server
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
     networks:
       - parking-network
 
@@ -68,12 +90,10 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - config-server
-      - eureka-server
-      - user-service
-      - parking-space-service
-      - vehicle-service
-      - payment-service
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
     networks:
       - parking-network
 
